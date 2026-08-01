@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <link rel="shortcut icon" href="images/favicon.png" type="">
+  <title>My Profile - Foodie</title>
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .profile_section { padding: 60px 0; min-height: 70vh; }
+    .profile_card { background:#fff; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,0.10); padding:40px 36px; max-width:600px; margin:0 auto; }
+    .profile_avatar { width:90px; height:90px; border-radius:50%; background:#ffbe33; display:flex; align-items:center; justify-content:center; font-size:38px; color:#fff; margin:0 auto 18px auto; }
+    .profile_name { text-align:center; font-size:22px; font-weight:700; color:#1d1d1d; margin-bottom:4px; }
+    .profile_role { text-align:center; color:#ffbe33; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:28px; }
+    .profile_stats { display:flex; justify-content:center; gap:32px; margin-bottom:28px; padding:18px 0; border-top:1px solid #f0f0f0; border-bottom:1px solid #f0f0f0; }
+    .stat_item { text-align:center; }
+    .stat_number { font-size:22px; font-weight:700; color:#ffbe33; }
+    .stat_label { font-size:12px; color:#888; text-transform:uppercase; letter-spacing:1px; }
+    .profile_form .form-group label { font-weight:600; color:#1d1d1d; margin-bottom:6px; }
+    .profile_form .form-control { border-radius:8px; border:1.5px solid #e0e0e0; padding:10px 14px; font-size:15px; color:#333; transition:border 0.2s; }
+    .profile_form .form-control:focus { border-color:#ffbe33; box-shadow:none; }
+    .profile_form .form-control:disabled { background:#f9f9f9; color:#888; }
+    .btn_edit { background:#ffbe33; color:#1d1d1d; border:none; border-radius:8px; padding:10px 28px; font-weight:700; font-size:15px; cursor:pointer; }
+    .btn_edit:hover { background:#f0a500; }
+    .btn_save { background:#1d1d1d; color:#fff; border:none; border-radius:8px; padding:10px 28px; font-weight:700; font-size:15px; cursor:pointer; display:none; }
+    .btn_cancel { background:#e0e0e0; color:#333; border:none; border-radius:8px; padding:10px 20px; font-weight:600; font-size:15px; cursor:pointer; display:none; margin-left:10px; }
+    .btn_logout { background:#fff; color:#e74c3c; border:2px solid #e74c3c; border-radius:8px; padding:10px 28px; font-weight:700; font-size:15px; cursor:pointer; margin-left:10px; }
+    .btn_logout:hover { background:#e74c3c; color:#fff; }
+    .orders_section { max-width:700px; margin:36px auto 0 auto; }
+    .orders_section h4 { font-weight:700; color:#1d1d1d; margin-bottom:16px; }
+    .order_card { background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.07); padding:18px 22px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; }
+    .order_id { font-weight:700; color:#1d1d1d; font-size:15px; }
+    .order_date { font-size:12px; color:#aaa; margin-top:2px; }
+    .order_amount { font-weight:700; color:#ffbe33; font-size:16px; }
+    .order_status { font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600; text-transform:capitalize; }
+    .status_placed { background:#e3f0ff; color:#1565c0; }
+    .status_preparing { background:#fff3e0; color:#e65100; }
+    .status_dispatched { background:#e8f5e9; color:#2e7d32; }
+    .status_delivered { background:#e8f5e9; color:#2e7d32; }
+    .status_cancelled { background:#fce4ec; color:#c62828; }
+    .no_orders { text-align:center; color:#aaa; padding:28px; font-size:15px; }
+    .profile_loading { text-align:center; padding:40px; color:#888; }
+  </style>
+</head>
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box"><img src="images/hero-bg.jpg" alt=""></div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>Foodie</span></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"><span class=""></span></button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="book.html">Book Table</a></li>
+            </ul>
+            <div class="user_option">
+              <a href="profile.html" class="user_link" id="navUserLink"><i class="fa fa-user" aria-hidden="true"></i></a>
+              <a class="cart_link" href="cart.html" style="position:relative;">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456.029 456.029">
+                  <g><path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z"/></g>
+                  <g><path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4C457.728,97.71,450.56,86.958,439.296,84.91z"/></g>
+                  <g><path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z"/></g>
+                </svg>
+                <span id="cartCount" style="position:absolute;top:-8px;right:-10px;background:red;color:#fff;width:20px;height:20px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:11px;font-weight:bold;">0</span>
+              </a>
+              <a href="cart.html" class="order_online">Order Online</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- Profile Section -->
+  <section class="profile_section">
+    <div class="container">
+      <div class="profile_card" id="profileCard">
+        <div class="profile_loading">
+          <i class="fa fa-spinner fa-spin fa-2x"></i>
+          <p style="margin-top:12px;">Loading profile...</p>
+        </div>
+      </div>
+      <div class="orders_section">
+        <h4><i class="fa fa-history"></i> Order History</h4>
+        <div id="ordersList"><div class="no_orders">Loading orders...</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>Contact Us</h4>
+            <div class="contact_link_box">
+              <a href=""><i class="fa fa-map-marker"></i><span>Location</span></a>
+              <a href=""><i class="fa fa-phone"></i><span>Call +91 9876123450</span></a>
+              <a href=""><i class="fa fa-envelope"></i><span>demo@gmail.com</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">Foodie</a>
+            <p>Necessary, making this the first true generator on the Internet.</p>
+            <div class="footer_social">
+              <a href=""><i class="fa fa-facebook"></i></a>
+              <a href=""><i class="fa fa-twitter"></i></a>
+              <a href=""><i class="fa fa-linkedin"></i></a>
+              <a href=""><i class="fa fa-instagram"></i></a>
+              <a href=""><i class="fa fa-pinterest"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>Opening Hours</h4>
+          <p>Everyday</p>
+          <p>10.00 Am - 10.00 Pm</p>
+        </div>
+      </div>
+      <div class="footer-info"><p><a>Codingright By Prashantlimani</a></p></div>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+  <script src="js/bootstrap.js"></script>
+  <!-- owl slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+    // Redirect if not logged in - wrapped in DOMContentLoaded so api.js is ready
+    document.addEventListener("DOMContentLoaded", function() {
+      if (!FoodieAPI.getToken()) {
+        window.location.href = "login.html";
+      }
+    });
+
+    function renderProfile(user, orderCount) {
+      document.getElementById('profileCard').innerHTML = `
+        <div class="profile_avatar"><i class="fa fa-user"></i></div>
+        <div class="profile_name" id="displayName">${user.name}</div>
+        <div class="profile_role">${user.role || 'Customer'}</div>
+        <div class="profile_stats">
+          <div class="stat_item">
+            <div class="stat_number">${orderCount}</div>
+            <div class="stat_label">Orders</div>
+          </div>
+          <div class="stat_item">
+            <div class="stat_number"><i class="fa fa-check-circle" style="color:#ffbe33;"></i></div>
+            <div class="stat_label">Active</div>
+          </div>
+        </div>
+        <form class="profile_form" onsubmit="saveProfile(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fieldName" class="form-control" value="${user.name}" disabled>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="fieldEmail" class="form-control" value="${user.email}" disabled>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="fieldPhone" class="form-control" value="${user.phone || ''}" disabled>
+          </div>
+          <div style="margin-top:24px;display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn_edit" id="btnEdit" onclick="enableEdit()"><i class="fa fa-pencil"></i> Edit Profile</button>
+            <button type="submit" class="btn_save" id="btnSave"><i class="fa fa-save"></i> Save Changes</button>
+            <button type="button" class="btn_cancel" id="btnCancel" onclick="cancelEdit()">Cancel</button>
+            <button type="button" class="btn_logout" onclick="logoutUser()"><i class="fa fa-sign-out"></i> Logout</button>
+          </div>
+        </form>`;
+    }
+
+    function enableEdit() {
+      document.getElementById('fieldName').disabled = false;
+      document.getElementById('fieldPhone').disabled = false;
+      document.getElementById('fieldName').focus();
+      document.getElementById('btnEdit').style.display = 'none';
+      document.getElementById('btnSave').style.display = 'inline-block';
+      document.getElementById('btnCancel').style.display = 'inline-block';
+    }
+
+    function cancelEdit() {
+      const user = FoodieAPI.getUser();
+      document.getElementById('fieldName').value = user.name;
+      document.getElementById('fieldPhone').value = user.phone || '';
+      document.getElementById('fieldName').disabled = true;
+      document.getElementById('fieldPhone').disabled = true;
+      document.getElementById('btnEdit').style.display = 'inline-block';
+      document.getElementById('btnSave').style.display = 'none';
+      document.getElementById('btnCancel').style.display = 'none';
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const name  = document.getElementById('fieldName').value.trim();
+      const phone = document.getElementById('fieldPhone').value.trim();
+      if (!name) { showToast('Name cannot be empty.', 'error'); return; }
+      try {
+        await FoodieAPI.request('/users/profile', {
+          method: 'PUT',
+          body: JSON.stringify({ name, phone }),
+        });
+        const user = FoodieAPI.getUser();
+        user.name = name; user.phone = phone;
+        FoodieAPI.setUser(user);
+        document.getElementById('displayName').textContent = name;
+        document.getElementById('navUserLink').innerHTML = `<i class="fa fa-user"></i> ${name.split(' ')[0]}`;
+        cancelEdit();
+        showToast('Profile updated successfully!', 'success');
+      } catch (err) {
+        showToast(err.message || 'Failed to update profile.', 'error');
+      }
+    }
+
+    function renderOrders(orders) {
+      const list = document.getElementById('ordersList');
+      if (!orders || orders.length === 0) {
+        list.innerHTML = `<div class="no_orders">
+          <i class="fa fa-shopping-bag fa-2x" style="color:#ffbe33;margin-bottom:10px;display:block;"></i>
+          No orders yet. <a href="menu.html">Order something delicious!</a>
+        </div>`;
+        return;
+      }
+      list.innerHTML = orders.map(order => {
+        const date = new Date(order.created_at).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+        return `<div class="order_card">
+          <div>
+            <div class="order_id">Order #${order.id}</div>
+            <div class="order_date">${date}</div>
+            <span class="order_status status_${order.status || 'placed'}">${order.status || 'placed'}</span>
+          </div>
+          <div class="order_amount">&#8377;${order.total_amount}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function logoutUser() {
+      if (confirm('Are you sure you want to logout?')) {
+        FoodieAPI.logout();
+        window.location.href = 'login.html';
+      }
+    }
+
+    function updateNavbar() {
+      const user = FoodieAPI.getUser();
+      const navLink = document.getElementById('navUserLink');
+      if (user && navLink) navLink.innerHTML = `<i class="fa fa-user"></i> ${user.name.split(' ')[0]}`;
+      const cart = JSON.parse(localStorage.getItem('foodieCart') || '[]');
+      const countEl = document.getElementById('cartCount');
+      if (countEl) {
+        const total = cart.reduce((sum, i) => sum + i.quantity, 0);
+        countEl.textContent = total;
+        countEl.style.display = total > 0 ? 'flex' : 'none';
+      }
+    }
+
+    async function loadPage() {
+      updateNavbar();
+      try {
+        const [profile, orders] = await Promise.all([
+          FoodieAPI.getProfile(),
+          FoodieAPI.getMyOrders(),
+        ]);
+        const user = profile.user || profile;
+        FoodieAPI.setUser(user);
+        renderProfile(user, orders.length);
+        renderOrders(orders);
+        updateNavbar();
+      } catch (err) {
+        document.getElementById('profileCard').innerHTML =
+          `<p style="text-align:center;color:red;padding:40px;">Failed to load profile. <a href="login.html">Please login again.</a></p>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadPage);
+  </script>
+</body>
+</html>

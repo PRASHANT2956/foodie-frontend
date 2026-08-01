@@ -1,0 +1,14 @@
+{
+  "name": "foodie-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npm run start:all",
+    "start:node": "npm --prefix backend-node start",
+    "dev": "npm --prefix backend-node dev",
+    "test": "npm --prefix backend-node test",
+    "start:all": "start-all.bat",
+    "stop:all": "stop-all.bat",
+    "doctor": "npx react-doctor@latest"
+  }
+}

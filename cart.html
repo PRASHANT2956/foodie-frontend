@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/favicon.png" type="">
+
+  <title> Foodie - Shopping Cart </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!--owl slider stylesheet -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <!-- nice select  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
+  <!-- font awesome style -->
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cart-accent: #ff6b57;
+      --cart-accent-dark: #ea5540;
+      --cart-accent-soft: #fff1ee;
+      --cart-ink: #1c1c22;
+      --cart-muted: #8f8f9a;
+      --cart-border: #ececef;
+      --cart-radius: 14px;
+      --cart-shadow: 0 2px 8px rgba(20, 20, 30, 0.04), 0 12px 28px rgba(20, 20, 30, 0.05);
+    }
+
+    .cart_section {
+      min-height: 60vh;
+      padding: 64px 0 80px;
+      background-color: #fafafa;
+    }
+
+    .cart_section .heading_container {
+      margin-bottom: 8px;
+    }
+
+    .cart_section .heading_container h2 {
+      letter-spacing: -0.02em;
+    }
+
+    .cart-table {
+      margin-top: 36px;
+      background: #fff;
+      border-radius: var(--cart-radius);
+      border: 1px solid var(--cart-border);
+      box-shadow: var(--cart-shadow);
+      overflow: hidden;
+    }
+
+    .cart-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cart-table th {
+      background-color: #fff;
+      color: var(--cart-muted);
+      padding: 18px 24px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--cart-border);
+    }
+
+    .cart-table td {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--cart-border);
+      color: var(--cart-ink);
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    .cart-table td:first-child {
+      font-weight: 600;
+    }
+
+    .cart-table tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    .cart-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cart-table tr:hover {
+      background-color: #fcfcfc;
+    }
+
+    /* Quantity stepper */
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--cart-border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fff;
+      width: fit-content;
+    }
+
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background-color: #fff;
+      color: var(--cart-muted);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .qty-stepper button:hover {
+      background-color: var(--cart-accent-soft);
+      color: var(--cart-accent-dark);
+    }
+
+    .qty-stepper button:active {
+      transform: scale(0.94);
+    }
+
+    .quantity-input {
+      width: 40px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      border-left: 1px solid var(--cart-border);
+      border-right: 1px solid var(--cart-border);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cart-ink);
+      -moz-appearance: textfield;
+    }
+
+    .quantity-input:focus {
+      outline: none;
+      background-color: var(--cart-accent-soft);
+    }
+
+    /* Hide native number spinners so the stepper buttons are the only control */
+    .quantity-input::-webkit-outer-spin-button,
+    .quantity-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .remove-btn {
+      background-color: transparent;
+      color: var(--cart-muted);
+      border: 1px solid var(--cart-border);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      background-color: var(--cart-accent);
+      border-color: var(--cart-accent);
+      color: white;
+    }
+
+    .cart-summary {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: var(--cart-radius);
+      border: 1px solid var(--cart-border);
+      margin-top: 36px;
+      box-shadow: var(--cart-shadow);
+    }
+
+    .cart-summary h4 {
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--cart-ink);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      font-size: 14px;
+      color: var(--cart-muted);
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--cart-border);
+      margin-top: 10px;
+      padding-top: 18px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--cart-ink);
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--cart-accent-dark);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--cart-accent);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 24px;
+      letter-spacing: 0.01em;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--cart-accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .checkout-btn:disabled {
+      background-color: #d8d8dc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 90px 20px;
+      background: #fff;
+      border-radius: var(--cart-radius);
+      border: 1px solid var(--cart-border);
+      box-shadow: var(--cart-shadow);
+    }
+
+    .empty-cart i {
+      font-size: 56px;
+      color: var(--cart-accent);
+      opacity: 0.35;
+      margin-bottom: 22px;
+    }
+
+    .empty-cart h3 {
+      font-size: 20px;
+      color: var(--cart-ink);
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .empty-cart p {
+      color: var(--cart-muted);
+      font-size: 14px;
+    }
+
+    .continue-shopping {
+      display: inline-block;
+      padding: 12px 32px;
+      background-color: var(--cart-ink);
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      margin-top: 24px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background-color 0.2s ease;
+    }
+
+    .continue-shopping:hover {
+      background-color: #000;
+      text-decoration: none;
+      color: white;
+    }
+
+    .heading_container h2 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--cart-ink);
+    }
+
+    @media (max-width: 991px) {
+      .cart-table th,
+      .cart-table td {
+        padding: 14px 16px;
+        font-size: 13px;
+      }
+
+      .cart-summary {
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <!-- header section strats -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>
+              Foodie
+            </span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""> </span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav  mx-auto ">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="book.html">Book Table</a>
+              </li>
+            </ul>
+            <div class="user_option">
+              <a href="login.html" class="user_link" id="navUserLink">
+                <i class="fa fa-user" aria-hidden="true"></i>
+              </a>
+              <a class="cart_link" href="cart.html">
+                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
+                  <g>
+                    <g>
+                      <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
+                   c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
+                    </g>
+                  </g>
+                  <g>
+                    <g>
+                      <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
+                   C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
+                   c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
+                   C457.728,97.71,450.56,86.958,439.296,84.91z" />
+                    </g>
+                  </g>
+                  <g>
+                    <g>
+                      <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
+                   c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
+                    </g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                  <g>
+                  </g>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- cart section -->
+  <section class="cart_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          Shopping Cart
+        </h2>
+      </div>
+
+      <div id="cartContent"></div>
+    </div>
+  </section>
+  <!-- end cart section -->
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 footer-col">
+          <div class="footer_contact">
+            <h4>
+              Contact Us
+            </h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                <span>
+                  Location
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>
+                  Call +91 9638528281
+                </span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                <span>
+                  prashantlimani5890@gmail.com
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <div class="footer_detail">
+            <a href="" class="footer-logo">
+              Foodie
+            </a>
+            <p>
+              Necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with
+            </p>
+            <div class="footer_social">
+              <a href="">
+                <i class="fa fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fa fa-pinterest" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 footer-col">
+          <h4>
+            Opening Hours
+          </h4>
+          <p>
+            Everyday
+          </p>
+          <p>
+            10.00 Am -10.00 Pm
+          </p>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>
+          <a>Codingright By Prashantlimani </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- footer section -->
+
+  <!-- jQery -->
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <!-- popper js -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+  </script>
+  <!-- bootstrap js -->
+  <script src="js/bootstrap.js"></script>
+  <!-- owl slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <!-- custom js -->
+  <script src="js/custom.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+    async function ensureLoggedIn() {
+      const user = FoodieAPI.getUser();
+      const token = FoodieAPI.getToken();
+
+      if (!token || !user) {
+        showToast('Please log in to place an order.', 'warning');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1200);
+        return false;
+      }
+
+      return true;
+    }
+
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('foodieCart')) || [];
+      const cartContent = document.getElementById('cartContent');
+
+      if (cart.length === 0) {
+        cartContent.innerHTML = `
+          <div class="empty-cart">
+            <i class="fa fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Start adding items from our delicious menu!</p>
+            <a href="index.html" class="continue-shopping">Continue Shopping</a>
+          </div>
+        `;
+        return;
+      }
+
+      let tableHTML = `
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="cart-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+      `;
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        tableHTML += `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                ${item.image ? `<img src="${item.image}" alt="${item.name}" style="width: 44px; height: 44px; border-radius: 8px; object-fit: cover;">` : ''}
+                <span>${item.name}</span>
+              </div>
+            </td>
+            <td>₹${item.price}</td>
+            <td>
+              <div class="qty-stepper">
+                <button type="button" onclick="changeQuantity(${index}, -1)">-</button>
+                <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantity(${index}, this.value)">
+                <button type="button" onclick="changeQuantity(${index}, 1)">+</button>
+              </div>
+            </td>
+            <td>₹${subtotal}</td>
+            <td>
+              <button class="remove-btn" onclick="removeFromCart(${index})">
+                <i class="fa fa-trash"></i> Remove
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      const subtotal = total;
+      const tax = Math.round(subtotal * 0.05);
+      const deliveryCharges = subtotal > 500 ? 0 : 50;
+      const grandTotal = subtotal + tax + deliveryCharges;
+
+      tableHTML += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="cart-summary">
+              <h4>Order Summary</h4>
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>₹${subtotal}</span>
+              </div>
+              <div class="summary-row">
+                <span>Tax (5%):</span>
+                <span>₹${tax}</span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery Charges:</span>
+                <span>${deliveryCharges === 0 ? 'FREE' : '₹' + deliveryCharges}</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span>₹${grandTotal}</span>
+              </div>
+              <button class="checkout-btn" onclick="proceedCheckout()">
+                Proceed to Checkout
+              </button>
+              <a href="index.html" class="continue-shopping" style="text-align: center; display: block;">Continue Shopping</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      cartContent.innerHTML = tableHTML;
+    }
+
+    function updateQuantity(index, newQuantity) {
+      let cart = JSON.parse(localStorage.getItem('foodieCart')) || [];
+      const quantity = parseInt(newQuantity);
+
+      if (quantity > 0) {
+        cart[index].quantity = quantity;
+        localStorage.setItem('foodieCart', JSON.stringify(cart));
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    function changeQuantity(index, delta) {
+      let cart = JSON.parse(localStorage.getItem('foodieCart')) || [];
+      const newQuantity = (cart[index].quantity || 1) + delta;
+
+      if (newQuantity < 1) {
+        return;
+      }
+
+      cart[index].quantity = newQuantity;
+      localStorage.setItem('foodieCart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem('foodieCart')) || [];
+      const removed = cart.splice(index, 1);
+      localStorage.setItem('foodieCart', JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+      if (removed[0]) {
+        showToast(`${removed[0].name} removed from cart.`, 'info');
+      }
+    }
+
+    async function proceedCheckout() {
+      const cart = JSON.parse(localStorage.getItem('foodieCart')) || [];
+
+      if (cart.length === 0) {
+        showToast('Your cart is empty!', 'warning');
+        return;
+      }
+
+      const loggedIn = await ensureLoggedIn();
+      if (!loggedIn) {
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const deliveryCharges = subtotal > 500 ? 0 : 50;
+
+      const orderItems = cart.map(i => ({
+        item_name: i.name,
+        price: i.price,
+        quantity: i.quantity
+      }));
+
+      try {
+        // FIX: tax and delivery_charges are now calculated server-side.
+        const res = await FoodieAPI.createOrder(orderItems);
+
+        clearCart();
+        showToast(`Thank you for your order! Order #${res.order.id} placed successfully.`, 'success');
+        renderCart();
+      } catch (err) {
+        showToast(err.message || 'Checkout failed. Please try again.', 'error');
+      }
+    }
+
+    // Render cart on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCart();
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var link = document.getElementById("navUserLink");
+      if (link && typeof FoodieAPI !== "undefined" && FoodieAPI.getToken()) {
+        var user = FoodieAPI.getUser();
+        link.href = "profile.html";
+        if (user && user.name) {
+          link.innerHTML = '<i class="fa fa-user"></i> ' + user.name.split(" ")[0];
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

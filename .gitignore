@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets — never commit real credentials
+.env
+.env.local
+*.env
+!.env.example
+
+# Data / logs that may contain user information
+*.csv
+legacy-data/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.log

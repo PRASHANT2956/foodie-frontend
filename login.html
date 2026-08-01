@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foodie | Login & Sign Up</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #ffbe33;
+            --primary-dark: #e69c00;
+            --bg: #0f141b;
+            --panel: rgba(34, 40, 49, 0.92);
+            --text: #f9fbff;
+            --muted: rgba(255, 255, 255, 0.72);
+            --line: rgba(255, 255, 255, 0.12);
+            --input: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Open Sans", sans-serif;
+            color: var(--text);
+            background:
+                linear-gradient(135deg, rgba(15, 20, 27, 0.94), rgba(15, 20, 27, 0.82)),
+                url("images/hero-bg.jpg") center/cover fixed;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .auth-shell {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .auth-card {
+            width: min(1120px, 100%);
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+        }
+
+        .auth-hero {
+            position: relative;
+            padding: 48px;
+            background:
+                linear-gradient(180deg, rgba(34, 40, 49, 0.35), rgba(34, 40, 49, 0.9)),
+                url("images/about-img.png") center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 640px;
+        }
+
+        .brand {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 6px;
+            align-self: flex-start;
+        }
+
+        .brand span {
+            font-family: "Dancing Script", cursive;
+            font-size: 3.4rem;
+            line-height: 1;
+            color: #ffffff;
+        }
+
+        .brand small {
+            color: var(--muted);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+
+        .hero-copy {
+            max-width: 420px;
+        }
+
+        .hero-copy h1 {
+            margin: 0 0 18px;
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            line-height: 0.95;
+            font-family: "Dancing Script", cursive;
+        }
+
+        .hero-copy p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero-badges span {
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 0.92rem;
+        }
+
+        .hero-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .hero-footer a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .auth-panel {
+            padding: 34px;
+            background: linear-gradient(180deg, rgba(12, 16, 22, 0.3), rgba(12, 16, 22, 0.12));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-size: 2rem;
+            line-height: 1.1;
+        }
+
+        .panel-head p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 28px 0 24px;
+            padding: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            border: 1px solid var(--line);
+        }
+
+        .tab-btn {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            padding: 14px 16px;
+            border-radius: 14px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #1a1a1a;
+            box-shadow: 0 14px 30px rgba(255, 190, 51, 0.28);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .field-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .field input {
+            width: 100%;
+            height: 50px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: var(--input);
+            color: #fff;
+            padding: 0 16px;
+            font: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .field input::placeholder {
+            color: rgba(255, 255, 255, 0.38);
+        }
+
+        .field input:focus {
+            border-color: rgba(255, 190, 51, 0.85);
+            box-shadow: 0 0 0 4px rgba(255, 190, 51, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .form-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            margin: 16px 0 22px;
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        .check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .check input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .text-link {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), #ffd86a);
+            color: #1c1c1c;
+            font: inherit;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            box-shadow: 0 18px 30px rgba(255, 190, 51, 0.22);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #ffd25d, var(--primary));
+        }
+
+        .helper-row {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .helper-row button {
+            background: none;
+            border: 0;
+            padding: 0;
+            margin-left: 6px;
+            color: var(--primary);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-note {
+            margin-top: 20px;
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.56);
+            line-height: 1.6;
+        }
+
+        .form-note a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .status-banner {
+            display: none;
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+
+        .status-banner.visible {
+            display: block;
+        }
+
+        .status-banner.success {
+            background: rgba(60, 179, 113, 0.12);
+            border-color: rgba(60, 179, 113, 0.35);
+            color: #bff0d0;
+        }
+
+        .status-banner.error {
+            background: rgba(255, 110, 110, 0.12);
+            border-color: rgba(255, 110, 110, 0.35);
+            color: #ffd0d0;
+        }
+
+        @media (max-width: 991px) {
+            .auth-card {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-hero {
+                min-height: 340px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .auth-shell {
+                padding: 12px;
+            }
+
+            .auth-hero,
+            .auth-panel {
+                padding: 24px;
+            }
+
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-meta,
+            .hero-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-card" aria-label="Authentication">
+            <aside class="auth-hero">
+                <a class="brand" href="index.html" aria-label="Foodie home">
+                    <span>Foodie</span>
+                    <small>Restaurant experience</small>
+                </a>
+
+                <div class="hero-copy">
+                    <h1>Good food starts with a simple sign in.</h1>
+                    <p>
+                        Access your saved favorites, track orders, and reserve your next table in one clean account flow.
+                    </p>
+                    <div class="hero-badges" aria-label="Benefits">
+                        <span>Fast checkout</span>
+                        <span>Saved orders</span>
+                        <span>Table booking</span>
+                    </div>
+                </div>
+
+                <div class="hero-footer">
+                    <span>Need help with your account?</span>
+                    <a href="index.html">Back to home</a>
+                </div>
+            </aside>
+
+            <div class="auth-panel">
+                <div class="panel-head">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to continue, or create a new account in a few seconds.</p>
+                </div>
+
+                <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Login and sign up tabs">
+                    <button class="tab-btn active" type="button" data-target="login-form" aria-controls="login-form" aria-selected="true">Login</button>
+                    <button class="tab-btn" type="button" data-target="signup-form" aria-controls="signup-form" aria-selected="false">Sign Up</button>
+                </div>
+
+                <form class="auth-form active" id="login-form" >
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="login-email">Email address</label>
+                            <input id="login-email" type="email" name="email" placeholder="you@example.com" required />
+                        </div>
+                        <div class="field">
+                            <label for="login-password">Password</label>
+                            <input id="login-password" type="password" name="password" placeholder="Enter your password" required />
+                        </div>
+                    </div>
+
+                    <div class="form-meta">
+                        <label class="check">
+                            <input type="checkbox" name="remember" />
+                            Remember me
+                        </label>
+                        <a class="text-link" href="mailto:prashantlimani5890@gmail.com">Forgot password?</a>
+                    </div>
+
+                    <button class="submit-btn" type="submit">Login</button>
+
+                    <div class="helper-row">
+                        New here?
+                        <button type="button" data-switch="signup-form">Create an account</button>
+                    </div>
+                </form>
+
+                <form class="auth-form" id="signup-form" >
+                    <div class="field-grid">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="signup-name">Full name</label>
+                                <input id="signup-name" type="text" name="name" placeholder="Your name" required />
+                            </div>
+                            <div class="field">
+                                <label for="signup-phone">Phone</label>
+                                <input id="signup-phone" type="tel" name="phone" placeholder="Mobile number" />
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="signup-email">Email address</label>
+                            <input id="signup-email" type="email" name="email" placeholder="you@example.com" required />
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="signup-password">Password</label>
+                                <input id="signup-password" type="password" name="password" placeholder="Create a password" required />
+                            </div>
+                            <div class="field">
+                                <label for="signup-confirm">Confirm password</label>
+                                <input id="signup-confirm" type="password" name="confirm_password" placeholder="Repeat your password" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-meta">
+                        <label class="check">
+                            <input type="checkbox" name="terms" required />
+                            I agree to the terms
+                        </label>
+                        <a class="text-link" href="book.html">View policy</a>
+                    </div>
+
+                    <button class="submit-btn" type="submit">Create account</button>
+
+                    <div class="helper-row">
+                        Already have an account?
+                        <button type="button" data-switch="login-form">Login now</button>
+                    </div>
+                </form>
+
+                <!-- <p class="form-note">
+                    Your account is stored in the MySQL backend and shared across login, booking, and checkout.
+                </p> -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        const statusBanner = document.getElementById("statusBanner");
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const forms = document.querySelectorAll(".auth-form");
+        const switchButtons = document.querySelectorAll("[data-switch]");
+
+        const messages = {
+            login_success: { type: "success", text: "You are signed in. Continue to the menu or cart." },
+            signup_success: { type: "success", text: "Account created successfully. You are signed in now." },
+            invalid_login: { type: "error", text: "Email or password was not recognized." },
+            invalid_signup: { type: "error", text: "Check your sign up details and try again." },
+            email_exists: { type: "error", text: "That email is already registered." },
+            logged_out: { type: "success", text: "You have been logged out." },
+        };
+
+        function showStatusFromQuery() {
+            const params = new URLSearchParams(window.location.search);
+            const status = params.get("status");
+
+            if (!status || !messages[status]) {
+                return;
+            }
+
+            statusBanner.textContent = messages[status].text;
+            statusBanner.className = `status-banner visible ${messages[status].type}`;
+        }
+
+        function showForm(targetId) {
+            forms.forEach((form) => {
+                form.classList.toggle("active", form.id === targetId);
+            });
+
+            tabButtons.forEach((button) => {
+                const isActive = button.dataset.target === targetId;
+                button.classList.toggle("active", isActive);
+                button.setAttribute("aria-selected", String(isActive));
+            });
+        }
+
+        tabButtons.forEach((button) => {
+            button.addEventListener("click", () => showForm(button.dataset.target));
+        });
+
+        switchButtons.forEach((button) => {
+            button.addEventListener("click", () => showForm(button.dataset.switch));
+        });
+
+        showStatusFromQuery();
+
+        // Handle Login Submission via Node API
+        document.getElementById("login-form").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+
+            try {
+                const data = await FoodieAPI.login(email, password);
+                statusBanner.textContent = "Login successful! Redirecting...";
+                statusBanner.className = "status-banner visible success";
+                showToast(`Welcome back, ${data.user.name}!`, "success");
+                setTimeout(() => {
+                    window.location.href = "profile.html";
+                }, 1000);
+            } catch (err) {
+                statusBanner.textContent = err.message || "Invalid email or password.";
+                statusBanner.className = "status-banner visible error";
+                showToast(err.message || "Login failed.", "error");
+            }
+        });
+
+        // Handle Signup Submission via Node API
+        document.getElementById("signup-form").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const name = document.getElementById("signup-name").value.trim();
+            const phone = document.getElementById("signup-phone").value.trim();
+            const email = document.getElementById("signup-email").value.trim();
+            const password = document.getElementById("signup-password").value;
+            const confirmPassword = document.getElementById("signup-confirm").value;
+
+            if (password !== confirmPassword) {
+                statusBanner.textContent = "Passwords do not match.";
+                statusBanner.className = "status-banner visible error";
+                showToast("Passwords do not match.", "error");
+                return;
+            }
+
+            try {
+                const data = await FoodieAPI.register(name, phone, email, password);
+                statusBanner.textContent = "Account created! Redirecting...";
+                statusBanner.className = "status-banner visible success";
+                showToast(`Account created for ${data.user.name}!`, "success");
+                setTimeout(() => {
+                    window.location.href = "profile.html";
+                }, 1000);
+            } catch (err) {
+                statusBanner.textContent = err.message || "Registration failed.";
+                statusBanner.className = "status-banner visible error";
+                showToast(err.message || "Registration failed.", "error");
+            }
+        });
+    </script>
+</body>
+</html>
