@@ -2,7 +2,7 @@
  * Foodie API Client
  * Unified client interface connecting the frontend to the Node.js Express backend.
  */
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = 'https://foodie-backend-production-8149.up.railway.app/api';
 
 const FoodieAPI = {
   // ── Token / user storage ────────────────────────────────────────────────────
