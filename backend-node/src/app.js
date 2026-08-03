@@ -18,7 +18,7 @@ const app = express();
 // In production, set ALLOWED_ORIGINS in .env as a comma-separated list.
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
-  : ["http://localhost:5500", "http://127.0.0.1:5500", "http://localhost:3000"];
+  : ["http://localhost:5500", "http://127.0.0.1:5500", "http://localhost:3000","https://peppy-kangaroo-481056.netlify.app/login"];
 
 app.use(
   cors({
