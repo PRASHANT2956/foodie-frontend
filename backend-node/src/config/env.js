@@ -2,13 +2,16 @@ const dotenv = require("dotenv");
 
 dotenv.config();
 
-// FIX: Crash loudly if JWT_SECRET is missing rather than silently using
-// a hardcoded fallback. A missing secret in production would let anyone
-// forge tokens — better to fail fast and make the misconfiguration obvious.
+
+console.log("DB_HOST:", process.env.DB_HOST);
+console.log("DB_PORT:", process.env.DB_PORT);
+console.log("DB_USER:", process.env.DB_USER);
+console.log("DB_NAME:", process.env.DB_NAME);
+
+// Existing code
 const jwtSecret = process.env.JWT_SECRET;
 if (!jwtSecret || jwtSecret.trim() === "") {
   console.error("FATAL: JWT_SECRET is not set in your .env file.");
-  console.error("Copy .env.example to .env and fill in a strong random secret.");
   process.exit(1);
 }
 
@@ -23,8 +26,4 @@ module.exports = {
   },
   jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
-  razorpay: {
-    keyId: process.env.RAZORPAY_KEY_ID || "",
-    keySecret: process.env.RAZORPAY_KEY_SECRET || "",
-  },
 };

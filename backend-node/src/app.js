@@ -18,12 +18,18 @@ const app = express();
 // In production, set ALLOWED_ORIGINS in .env as a comma-separated list.
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
-  : ["http://localhost:5500", "http://127.0.0.1:5500", "http://localhost:3000","https://peppy-kangaroo-481056.netlify.app/login"];
+  : [
+      "http://localhost:5500",
+      "http://127.0.0.1:5500",
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "https://melodious-meerkat-556a43.netlify.app"
+    ];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (e.g. curl, Postman, mobile apps)
+      // Allow requests with no origin (Postman, curl, mobile apps, etc.)
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
