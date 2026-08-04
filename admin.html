@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Foodie Admin Dashboard</title>
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; }
+
+    .sidebar {
+      width: 240px; height: 100vh; background: #2b2b33;
+      position: fixed; left: 0; top: 0;
+      display: flex; flex-direction: column; padding: 0;
+      z-index: 100;
+    }
+    .sidebar .logo {
+      padding: 24px 20px; font-size: 22px; font-weight: 700;
+      color: #ffbe33; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .sidebar .logo span { color: #fff; font-size: 13px; display: block; font-weight: 400; }
+    .sidebar nav { flex: 1; padding: 16px 0; }
+    .sidebar nav a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 20px; color: #bbb; text-decoration: none;
+      font-size: 14px; transition: all 0.2s;
+    }
+    .sidebar nav a:hover, .sidebar nav a.active {
+      background: rgba(255,190,51,0.12); color: #ffbe33;
+      border-left: 3px solid #ffbe33;
+    }
+    .sidebar nav a i { width: 18px; text-align: center; }
+    .sidebar .logout-btn {
+      padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .sidebar .logout-btn button {
+      width: 100%; padding: 10px; background: #ff6b6b;
+      color: #fff; border: none; border-radius: 8px;
+      cursor: pointer; font-size: 14px;
+    }
+
+    .main { margin-left: 240px; padding: 24px; min-height: 100vh; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px;
+    }
+    .topbar h1 { font-size: 22px; font-weight: 700; color: #2b2b33; }
+    .topbar .admin-info { font-size: 14px; color: #888; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 16px; margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff; border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .stat-card .icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff;
+    }
+    .stat-card .icon.yellow { background: #ffbe33; }
+    .stat-card .icon.red { background: #ff6b6b; }
+    .stat-card .icon.green { background: #4caf50; }
+    .stat-card .icon.blue { background: #2196f3; }
+    .stat-card .info h3 { font-size: 24px; font-weight: 700; color: #2b2b33; }
+    .stat-card .info p { font-size: 13px; color: #888; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: #fff; border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #2b2b33; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #f8f9fa; padding: 12px; text-align: left; font-size: 13px; color: #666; }
+    td { padding: 12px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    tr:last-child td { border-bottom: none; }
+
+    .badge {
+      padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    }
+    .badge.pending { background: #fff3e0; color: #f57c00; }
+    .badge.placed { background: #e3f2fd; color: #1976d2; }
+    .badge.confirmed { background: #e8f5e9; color: #388e3c; }
+    .badge.delivered { background: #e8f5e9; color: #388e3c; }
+    .badge.cancelled { background: #ffebee; color: #c62828; }
+
+    .btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; }
+    .btn-primary { background: #ffbe33; color: #fff; }
+    .btn-danger { background: #ff6b6b; color: #fff; }
+    .btn-success { background: #4caf50; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: #666; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid #e0e0e0;
+      border-radius: 8px; font-size: 14px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+      z-index: 1000; align-items: center; justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #fff; border-radius: 12px; padding: 24px;
+      width: 500px; max-height: 80vh; overflow-y: auto;
+    }
+    .modal h3 { margin-bottom: 20px; font-size: 18px; }
+    .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+    .loading { text-align: center; padding: 40px; color: #888; }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="logo">
+    🍔 Foodie
+    <span>Admin Panel</span>
+  </div>
+  <nav>
+    <a href="#" class="active" onclick="showSection('dashboard', this)">
+      <i class="fa fa-dashboard"></i> Dashboard
+    </a>
+    <a href="#" onclick="showSection('orders', this)">
+      <i class="fa fa-shopping-cart"></i> Orders
+    </a>
+    <a href="#" onclick="showSection('bookings', this)">
+      <i class="fa fa-calendar"></i> Bookings
+    </a>
+    <a href="#" onclick="showSection('menu', this)">
+      <i class="fa fa-cutlery"></i> Menu Items
+    </a>
+    <a href="#" onclick="showSection('users', this)">
+      <i class="fa fa-users"></i> Users
+    </a>
+  </nav>
+  <div class="logout-btn">
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="admin-info">Welcome, <strong>Admin</strong></div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="section-dashboard" class="section active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="icon yellow"><i class="fa fa-shopping-cart"></i></div>
+        <div class="info">
+          <h3 id="totalOrders">-</h3>
+          <p>Total Orders</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="icon red"><i class="fa fa-calendar"></i></div>
+        <div class="info">
+          <h3 id="totalBookings">-</h3>
+          <p>Total Bookings</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="icon green"><i class="fa fa-cutlery"></i></div>
+        <div class="info">
+          <h3 id="totalMenuItems">-</h3>
+          <p>Menu Items</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="icon blue"><i class="fa fa-users"></i></div>
+        <div class="info">
+          <h3 id="totalUsers">-</h3>
+          <p>Total Users</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Orders</h3>
+      <div id="recentOrders"><div class="loading">Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- Orders Section -->
+  <div id="section-orders" class="section">
+    <div class="card">
+      <h3>All Orders</h3>
+      <div id="ordersList"><div class="loading">Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- Bookings Section -->
+  <div id="section-bookings" class="section">
+    <div class="card">
+      <h3>All Bookings</h3>
+      <div id="bookingsList"><div class="loading">Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- Menu Section -->
+  <div id="section-menu" class="section">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0">Menu Items</h3>
+        <button class="btn btn-primary" onclick="showAddMenuModal()">+ Add Item</button>
+      </div>
+      <div id="menuList"><div class="loading">Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- Users Section -->
+  <div id="section-users" class="section">
+    <div class="card">
+      <h3>All Users</h3>
+      <div id="usersList"><div class="loading">Loading...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Menu Modal -->
+<div class="modal-overlay" id="menuModal">
+  <div class="modal">
+    <h3 id="menuModalTitle">Add Menu Item</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Item Name</label>
+        <input type="text" id="itemName" placeholder="e.g. Veg Burger" />
+      </div>
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="number" id="itemPrice" placeholder="e.g. 150" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="itemCategory">
+        <option value="burger">Burger</option>
+        <option value="pizza">Pizza</option>
+        <option value="pasta">Pasta</option>
+        <option value="fries">Fries</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="itemDesc" rows="3" placeholder="Item description..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Image Path</label>
+      <input type="text" id="itemImage" placeholder="e.g. images/f1.png" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeMenuModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveMenuItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  const API = 'https://foodie-backend-production-8149.up.railway.app/api';
+  let editingItemId = null;
+
+  // Check admin access
+ window.onload = function() {
+    const token = FoodieAPI.getToken();
+    const user = FoodieAPI.getUser();
+    if (!token) {
+      alert('Please login first!');
+      window.location.href = 'login.html';
+      return;
+    }
+    if (!user || user.role !== 'admin') {
+      alert('Access denied! Admin only.');
+      window.location.href = 'index.html';
+      return;
+    }
+    loadDashboard();
+  };
+  
+  function showSection(name, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sidebar nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    el.classList.add('active');
+    document.getElementById('pageTitle').textContent = el.textContent.trim();
+
+    if (name === 'orders') loadOrders();
+    if (name === 'bookings') loadBookings();
+    if (name === 'menu') loadMenu();
+    if (name === 'users') loadUsers();
+  }
+
+  async function apiFetch(endpoint) {
+    const res = await fetch(API + endpoint, {
+      headers: { 'Authorization': 'Bearer ' + FoodieAPI.getToken() }
+    });
+    return res.json();
+  }
+
+  async function loadDashboard() {
+    try {
+      const [orders, bookings, menu, users] = await Promise.all([
+        apiFetch('/orders'),
+        apiFetch('/bookings'),
+        apiFetch('/products'),
+        apiFetch('/users')
+      ]);
+      document.getElementById('totalOrders').textContent = Array.isArray(orders) ? orders.length : '-';
+      document.getElementById('totalBookings').textContent = Array.isArray(bookings) ? bookings.length : '-';
+      document.getElementById('totalMenuItems').textContent = Array.isArray(menu) ? menu.length : '-';
+      document.getElementById('totalUsers').textContent = Array.isArray(users) ? users.length : '-';
+
+      const recentOrders = Array.isArray(orders) ? orders.slice(0, 5) : [];
+      document.getElementById('recentOrders').innerHTML = recentOrders.length ? `
+        <table>
+          <tr><th>Order #</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+          ${recentOrders.map(o => `
+            <tr>
+              <td>#${o.id}</td>
+              <td>${new Date(o.created_at).toLocaleDateString()}</td>
+              <td>₹${o.total_amount}</td>
+              <td><span class="badge ${o.status}">${o.status}</span></td>
+            </tr>
+          `).join('')}
+        </table>` : '<p style="color:#888;text-align:center;padding:20px">No orders yet</p>';
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  async function loadOrders() {
+    document.getElementById('ordersList').innerHTML = '<div class="loading">Loading...</div>';
+    try {
+      const orders = await apiFetch('/orders');
+      document.getElementById('ordersList').innerHTML = Array.isArray(orders) && orders.length ? `
+        <table>
+          <tr><th>Order #</th><th>User</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+          ${orders.map(o => `
+            <tr>
+              <td>#${o.id}</td>
+              <td>${o.user_id}</td>
+              <td>${new Date(o.created_at).toLocaleDateString()}</td>
+              <td>₹${o.total_amount}</td>
+              <td><span class="badge ${o.status}">${o.status}</span></td>
+            </tr>
+          `).join('')}
+        </table>` : '<p style="color:#888;text-align:center;padding:20px">No orders found</p>';
+    } catch(e) { document.getElementById('ordersList').innerHTML = '<p style="color:red;padding:20px">Error loading orders</p>'; }
+  }
+
+  async function loadBookings() {
+    document.getElementById('bookingsList').innerHTML = '<div class="loading">Loading...</div>';
+    try {
+      const bookings = await apiFetch('/bookings');
+      document.getElementById('bookingsList').innerHTML = Array.isArray(bookings) && bookings.length ? `
+        <table>
+          <tr><th>Name</th><th>Phone</th><th>Date</th><th>Time</th><th>Persons</th><th>Status</th></tr>
+          ${bookings.map(b => `
+            <tr>
+              <td>${b.name}</td>
+              <td>${b.phone}</td>
+              <td>${b.booking_date || b.date}</td>
+              <td>${b.booking_time || b.time}</td>
+              <td>${b.persons || b.guests}</td>
+              <td><span class="badge ${b.status}">${b.status}</span></td>
+            </tr>
+          `).join('')}
+        </table>` : '<p style="color:#888;text-align:center;padding:20px">No bookings found</p>';
+    } catch(e) { document.getElementById('bookingsList').innerHTML = '<p style="color:red;padding:20px">Error loading bookings</p>'; }
+  }
+
+  async function loadMenu() {
+    document.getElementById('menuList').innerHTML = '<div class="loading">Loading...</div>';
+    try {
+      const items = await apiFetch('/products');
+      document.getElementById('menuList').innerHTML = Array.isArray(items) && items.length ? `
+        <table>
+          <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr>
+          ${items.map(item => `
+            <tr>
+              <td><img src="${item.image_path}" style="width:40px;height:40px;border-radius:8px;object-fit:cover" onerror="this.src='images/f1.png'"></td>
+              <td>${item.name}</td>
+              <td>${item.category}</td>
+              <td>₹${item.price}</td>
+              <td>
+                <button class="btn btn-primary btn-sm" onclick="editMenuItem(${JSON.stringify(item).replace(/"/g, '&quot;')})">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteMenuItem(${item.id})">Delete</button>
+              </td>
+            </tr>
+          `).join('')}
+        </table>` : '<p style="color:#888;text-align:center;padding:20px">No menu items found</p>';
+    } catch(e) { document.getElementById('menuList').innerHTML = '<p style="color:red;padding:20px">Error loading menu</p>'; }
+  }
+
+  async function loadUsers() {
+    document.getElementById('usersList').innerHTML = '<div class="loading">Loading...</div>';
+    try {
+      const users = await apiFetch('/users');
+      document.getElementById('usersList').innerHTML = Array.isArray(users) && users.length ? `
+        <table>
+          <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th></tr>
+          ${users.map(u => `
+            <tr>
+              <td>#${u.id}</td>
+              <td>${u.name}</td>
+              <td>${u.email}</td>
+              <td>${u.phone || '-'}</td>
+              <td><span class="badge confirmed">${u.role || 'user'}</span></td>
+            </tr>
+          `).join('')}
+        </table>` : '<p style="color:#888;text-align:center;padding:20px">No users found</p>';
+    } catch(e) { document.getElementById('usersList').innerHTML = '<p style="color:red;padding:20px">Error loading users</p>'; }
+  }
+
+  function showAddMenuModal() {
+    editingItemId = null;
+    document.getElementById('menuModalTitle').textContent = 'Add Menu Item';
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemPrice').value = '';
+    document.getElementById('itemDesc').value = '';
+    document.getElementById('itemImage').value = '';
+    document.getElementById('menuModal').classList.add('show');
+  }
+
+  function editMenuItem(item) {
+    editingItemId = item.id;
+    document.getElementById('menuModalTitle').textContent = 'Edit Menu Item';
+    document.getElementById('itemName').value = item.name;
+    document.getElementById('itemPrice').value = item.price;
+    document.getElementById('itemCategory').value = item.category;
+    document.getElementById('itemDesc').value = item.description || '';
+    document.getElementById('itemImage').value = item.image_path || '';
+    document.getElementById('menuModal').classList.add('show');
+  }
+
+  function closeMenuModal() {
+    document.getElementById('menuModal').classList.remove('show');
+  }
+
+  async function saveMenuItem() {
+    const data = {
+      name: document.getElementById('itemName').value,
+      price: document.getElementById('itemPrice').value,
+      category: document.getElementById('itemCategory').value,
+      description: document.getElementById('itemDesc').value,
+      image_path: document.getElementById('itemImage').value,
+      is_available: true,
+      is_active: true
+    };
+
+    const url = editingItemId ? `${API}/admin/menu/${editingItemId}` : `${API}/admin/menu`;
+    const method = editingItemId ? 'PUT' : 'POST';
+
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + FoodieAPI.getToken()
+        },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        closeMenuModal();
+        loadMenu();
+        alert('Menu item saved!');
+      } else {
+        alert('Error saving item!');
+      }
+    } catch(e) { alert('Error: ' + e.message); }
+  }
+
+  async function deleteMenuItem(id) {
+    if (!confirm('Delete this item?')) return;
+    try {
+      await fetch(`${API}/admin/menu/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + FoodieAPI.getToken() }
+      });
+      loadMenu();
+    } catch(e) { alert('Error deleting item'); }
+  }
+
+  function logout() {
+    FoodieAPI.logout();
+    window.location.href = 'login.html';
+  }
+</script>
+</body>
+</html>
