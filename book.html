@@ -277,6 +277,9 @@
     }
   </style>
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 </head>
 
 <body class="sub_page">
@@ -670,6 +673,27 @@
 
     setTimeout(function () { map.invalidateSize(); }, 200);
     window.addEventListener('resize', function () { map.invalidateSize(); });
+
+    setTimeout(function () { map.invalidateSize(); }, 200);
+    window.addEventListener('resize', function () { map.invalidateSize(); });
+
+    // Flatpickr calendar
+    flatpickr("#book_date", {
+      minDate: "today",
+      dateFormat: "Y-m-d",
+      disableMobile: true
+    });
+
+    flatpickr("#book_time", {
+      enableTime: true,
+      noCalendar: true,
+      dateFormat: "H:i",
+      time_24hr: false,
+      minTime: "10:00",
+      maxTime: "22:00",
+      disableMobile: true
+    });
+
   </script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
