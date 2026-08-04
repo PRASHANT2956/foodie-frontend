@@ -13,6 +13,7 @@ const paymentsRoutes = require("./routes/payments.routes");
 const { errorHandler, notFound } = require("./middleware/error-handler");
 
 const app = express();
+app.set('trust proxy', 1);
 
 // FIX: Restrict CORS to known origins instead of allowing all.
 // In production, set ALLOWED_ORIGINS in .env as a comma-separated list.
